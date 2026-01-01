@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جعبه نمایش کد Apartment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 992px) {
+            .content-wrapper {
+                flex-direction: row;
+            }
+        }
+        
+        .code-box {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .preview-box {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e1e8ed;
+        }
+        
+        .box-header {
+            background-color: #3498db;
+            color: white;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .box-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .box-title i {
+            font-size: 1.1rem;
+        }
+        
+        .box-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .box-action-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .box-action-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .box-body {
+            padding: 0;
+        }
+        
+        .code-container {
+            padding: 25px;
+            background-color: #f8f9fa;
+            overflow-x: auto;
+        }
+        
+        pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #2c3e50;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-tag {
+            color: #e74c3c;
+        }
+        
+        .code-attr {
+            color: #3498db;
+        }
+        
+        .code-value {
+            color: #e67e22;
+        }
+        
+        .preview-container {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            background-color: #f8f9fa;
+        }
+        
+        .aparat-embed {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .control-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+            transition: border 0.3s;
+        }
+        
+        .control-select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            width: 100%;
+        }
+        
+        .highlight {
+            color: #3498db;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .box-header {
+                padding: 15px;
+            }
+            
+            .code-container, .preview-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>جعبه نمایش کد Apartment</h1>
+            <p class="subtitle">کد HTML مورد نظر شما در یک باکس زیبا و واکنش‌گرا قرار گرفته است. می‌توانید نحوه نمایش ویدئو را از طریق کنترل‌های زیر تغییر دهید.</p>
+        </header>
+        
+        <div class="content-wrapper">
+            <div class="code-box">
+                <div class="box-header">
+                    <div class="box-title">
+                        <i class="fas fa-code"></i>
+                        کد HTML
+                    </div>
+                    <div class="box-actions">
+                        <button class="box-action-btn" id="copyCode" title="کپی کد">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="code-container">
+                        <pre><code>&lt;<span class="code-tag">div</span> <span class="code-attr">id</span>=<span class="code-value">"50566383644"</span>&gt;
+    &lt;<span class="code-tag">script</span> <span class="code-attr">type</span>=<span class="code-value">"text/JavaScript"</span> 
+            <span class="code-attr">src</span>=<span class="code-value">"https://www.aparat.com/embed/a9doK?data[rnddiv]=50566383644&amp;data[responsive]=yes&amp;muted=true&amp;titleShow=true&amp;recom=self"</span>&gt;
+    &lt;/<span class="code-tag">script</span>&gt;
+&lt;/<span class="code-tag">div</span>&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-box">
+                <div class="box-header">
+                    <div class="box-title">
+                        <i class="fas fa-eye"></i>
+                        پیش‌نمایش
+                    </div>
+                    <div class="box-actions">
+                        <button class="box-action-btn" id="refreshPreview" title="تازه‌سازی">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="preview-container">
+                        <div class="aparat-embed" id="aparatContainer">
+                            <div id="50566383644">
+                                <script type="text/JavaScript" src="https://www.aparat.com/embed/a9doK?data[rnddiv]=50566383644&data[responsive]=yes&muted=true&titleShow=true&recom=self"></script>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; text-align: center; color: #7f8c8d; font-size: 0.9rem;">
+                            <p><i class="fas fa-info-circle"></i> ویدئوی آپارات در باکس بالا بارگذاری شده است. می‌توانید تنظیمات نمایش را تغییر دهید.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label class="control-label" for="sizeSelect">اندازه نمایش</label>
+                <select class="control-select" id="sizeSelect">
+                    <option value="100%">پیش‌فرض (واکنش‌گرا)</option>
+                    <option value="640px">متوسط (640px)</option>
+                    <option value="480px">کوچک (480px)</option>
+                    <option value="800px">بزرگ (800px)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label class="control-label" for="borderSelect">حاشیه باکس</label>
+                <select class="control-select" id="borderSelect">
+                    <option value="rounded">گرد</option>
+                    <option value="square">مربع</option>
+                    <option value="none">بدون حاشیه</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label class="control-label" for="shadowSelect">سایه باکس</label>
+                <select class="control-select" id="shadowSelect">
+                    <option value="medium">متوسط</option>
+                    <option value="light">ملایم</option>
+                    <option value="heavy">شدید</option>
+                    <option value="none">بدون سایه</option>
+                </select>
+            </div>
+        </div>
+        
+        <footer>
+            <p>این کد <span class="highlight">Apartment</span> در یک باکس واکنش‌گرا با کنترل‌های نمایشی قرار داده شده است. می‌توانید کد را کپی کرده یا تنظیمات نمایش آن را تغییر دهید.</p>
+            <p style="margin-top: 10px;">طراحی شده با <i class="fas fa-heart" style="color: #e74c3c;"></i> برای نمایش بهتر کدهای embed</p>
+        </footer>
+    </div>
+
+    <script>
+        // کپی کردن کد
+        document.getElementById('copyCode').addEventListener('click', function() {
+            const code = document.querySelector('pre').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalIcon = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.backgroundColor = '#2ecc71';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalIcon;
+                    this.style.backgroundColor = '';
+                }, 2000);
+            });
+        });
+        
+        // تازه‌سازی پیش‌نمایش
+        document.getElementById('refreshPreview').addEventListener('click', function() {
+            const container = document.getElementById('aparatContainer');
+            const originalContent = container.innerHTML;
+            
+            container.innerHTML = '<div style="padding: 40px; text-align: center; color: #7f8c8d;"><i class="fas fa-spinner fa-spin fa-2x"></i><p style="margin-top: 15px;">در حال بارگذاری مجدد ویدئو...</p></div>';
+            
+            setTimeout(() => {
+                container.innerHTML = originalContent;
+                
+                // بارگذاری مجدد اسکریپت آپارات
+                const script = document.createElement('script');
+                script.type = 'text/JavaScript';
+                script.src = 'https://www.aparat.com/embed/a9doK?data[rnddiv]=50566383644&data[responsive]=yes&muted=true&titleShow=true&recom=self';
+                document.getElementById('50566383644').appendChild(script);
+                
+                // نمایش پیام موفقیت
+                const originalIcon = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.backgroundColor = '#2ecc71';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalIcon;
+                    this.style.backgroundColor = '';
+                }, 1500);
+            }, 800);
+        });
+        
+        // کنترل اندازه نمایش
+        document.getElementById('sizeSelect').addEventListener('change', function() {
+            const aparatContainer = document.getElementById('aparatContainer');
+            aparatContainer.style.maxWidth = this.value;
+        });
+        
+        // کنترل حاشیه
+        document.getElementById('borderSelect').addEventListener('change', function() {
+            const aparatContainer = document.getElementById('aparatContainer');
+            
+            if (this.value === 'rounded') {
+                aparatContainer.style.borderRadius = '8px';
+            } else if (this.value === 'square') {
+                aparatContainer.style.borderRadius = '0';
+            } else if (this.value === 'none') {
+                aparatContainer.style.borderRadius = '0';
+                aparatContainer.style.border = 'none';
+            }
+        });
+        
+        // کنترل سایه
+        document.getElementById('shadowSelect').addEventListener('change', function() {
+            const aparatContainer = document.getElementById('aparatContainer');
+            
+            if (this.value === 'medium') {
+                aparatContainer.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else if (this.value === 'light') {
+                aparatContainer.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.08)';
+            } else if (this.value === 'heavy') {
+                aparatContainer.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+            } else if (this.value === 'none') {
+                aparatContainer.style.boxShadow = 'none';
+            }
+        });
+        
+        // نمایش اولیه کد با هایلایت
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('کد Apartment در باکس نمایش داده شد.');
+        });
+    </script>
+</body>
+</html>
